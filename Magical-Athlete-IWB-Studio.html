@@ -638,18 +638,136 @@
   }
 
   .die-box {
-    width: 62px;
-    height: 62px;
-    border-radius: 16px;
-    background: #1e293b;
-    color: #facc15;
-    font-size: 1.9rem;
-    font-weight: 900;
+    position: relative;
+    width: 74px;
+    height: 74px;
+    border-radius: 18px;
+    background: radial-gradient(circle at 30% 25%, #334155, #0f172a);
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 0 #0f172a;
+    box-shadow: 0 5px 0 #090e1a, inset 0 0 0 2px rgba(250, 204, 21, 0.35);
+    perspective: 320px;
+    overflow: visible;
+  }
+
+  .die-stage {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    transform-style: preserve-3d;
+  }
+
+  .die-stage.bouncing {
+    animation: dieBounce 0.68s cubic-bezier(0.22, 0.85, 0.3, 1);
+  }
+
+  @keyframes dieBounce {
+    0%   { transform: translateY(0) scale(1); }
+    22%  { transform: translateY(-20px) scale(1.14); }
+    48%  { transform: translateY(3px) scale(0.95); }
+    68%  { transform: translateY(-9px) scale(1.06); }
+    85%  { transform: translateY(1px) scale(0.98); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  .die-shadow {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 44px;
+    height: 10px;
+    margin-left: -22px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.48);
+    filter: blur(2px);
+    transition: transform 0.2s, opacity 0.2s;
+    pointer-events: none;
+  }
+
+  .die-box.is-rolling .die-shadow {
+    animation: dieShadowPulse 0.68s ease-out;
+  }
+
+  @keyframes dieShadowPulse {
+    0%   { transform: scale(1); opacity: 0.55; }
+    22%  { transform: scale(0.55); opacity: 0.22; }
+    48%  { transform: scale(1.08); opacity: 0.6; }
+    68%  { transform: scale(0.76); opacity: 0.34; }
+    100% { transform: scale(1); opacity: 0.55; }
+  }
+
+  .die-cube {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.66s cubic-bezier(0.16, 0.88, 0.24, 1.03);
+  }
+
+  .die-face {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ffffff 0%, #fef9c3 65%, #fde047 100%);
+    border: 2px solid #b45309;
+    box-shadow: inset 0 0 8px rgba(180, 83, 9, 0.22);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 6px;
+    gap: 2px;
+    backface-visibility: hidden;
+  }
+
+  .die-face.f1 { transform: rotateY(0deg) translateZ(25px); }
+  .die-face.f6 { transform: rotateY(180deg) translateZ(25px); }
+  .die-face.f2 { transform: rotateY(90deg) translateZ(25px); }
+  .die-face.f5 { transform: rotateY(-90deg) translateZ(25px); }
+  .die-face.f3 { transform: rotateX(90deg) translateZ(25px); }
+  .die-face.f4 { transform: rotateX(-90deg) translateZ(25px); }
+
+  .pip {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #1e293b;
+    align-self: center;
+    justify-self: center;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  }
+  .pip.red { background: #dc2626; width: 11px; height: 11px; }
+
+  .die-num-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #facc15;
+    color: #0f172a;
+    border: 2px solid #0f172a;
+    font-size: 0.86rem;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    z-index: 5;
+  }
+
+  .die-box.just-landed .die-num-badge {
+    animation: badgePop 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+
+  @keyframes badgePop {
+    0% { transform: scale(0.5); }
+    70% { transform: scale(1.25); }
+    100% { transform: scale(1); }
   }
 
   .infield-speech { flex: 1; font-size: 1rem; font-weight: 700; }
@@ -1463,6 +1581,9 @@ window.initChampionship = function(forcedFirstRacer = null) {
     turn: 0,
     step: 1,
     dieVal: "🎲",
+    rolling: false,
+    rollSpinCount: 0,
+    justLanded: false,
     bannerHtml: "Players are picking their racers!",
     bannerPlain: "Players are picking their racers!",
     predicted: null,
@@ -1789,6 +1910,7 @@ function beginTurn() {
   S.step = 1;
   S.predicted = null;
   S.rerolled = false;
+  S.justLanded = false;
   S.startPos = t.pos;
   t.cheerUsed = false;
   t.hypnoUsed = false;
@@ -1864,11 +1986,117 @@ function runBotTurn(t) {
   }
 }
 
+const DIE_FACE_ROT = {
+  1: { x: 0,   y: 0 },
+  2: { x: 0,   y: -90 },
+  3: { x: -90, y: 0 },
+  4: { x: 90,  y: 0 },
+  5: { x: 0,   y: 90 },
+  6: { x: 0,   y: 180 }
+};
+
+function getDieTransform(val, spinCount) {
+  if (typeof val !== "number") return "rotateX(-22deg) rotateY(28deg)";
+  const base = DIE_FACE_ROT[val] || DIE_FACE_ROT[6];
+  const extraX = spinCount * 720;
+  const extraY = spinCount * 720 * (spinCount % 2 === 0 ? 1 : -1);
+  return `rotateX(${base.x + extraX}deg) rotateY(${base.y + extraY}deg)`;
+}
+
+function buildDieCubeHtml(val, spinCount, isRolling, justLanded) {
+  const tf = getDieTransform(val, spinCount);
+  const pips = {
+    1: [5],
+    2: [1, 9],
+    3: [1, 5, 9],
+    4: [1, 3, 7, 9],
+    5: [1, 3, 5, 7, 9],
+    6: [1, 3, 4, 6, 7, 9]
+  };
+  const faceHtml = [1, 2, 3, 4, 5, 6].map(f => {
+    const cells = [];
+    for (let c = 1; c <= 9; c++) {
+      if (pips[f].includes(c)) {
+        cells.push(`<span class="pip${f === 1 ? ' red' : ''}"></span>`);
+      } else {
+        cells.push(`<span></span>`);
+      }
+    }
+    return `<div class="die-face f${f}">${cells.join("")}</div>`;
+  }).join("");
+
+  const badge = typeof val === "number" && !isRolling
+    ? `<span class="die-num-badge">${val}</span>`
+    : (isRolling ? `<span class="die-num-badge">…</span>` : "");
+
+  return `
+    <div class="die-box${isRolling ? ' is-rolling' : ''}${justLanded ? ' just-landed' : ''}">
+      <div class="die-shadow"></div>
+      <div class="die-stage${isRolling ? ' bouncing' : ''}">
+        <div class="die-cube" style="transform:${tf};">${faceHtml}</div>
+      </div>
+      ${badge}
+    </div>
+  `;
+}
+
+function playDiceRollSound() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!window._maAudioCtx) window._maAudioCtx = new AC();
+    const ctx = window._maAudioCtx;
+    if (ctx.state === "suspended") ctx.resume();
+    const now = ctx.currentTime;
+    const hits = [0.02, 0.11, 0.21, 0.34, 0.49, 0.62];
+    hits.forEach((tOff, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx === hits.length - 1 ? "triangle" : "square";
+      osc.frequency.setValueAtTime(idx === hits.length - 1 ? 260 : (420 + idx * 55), now + tOff);
+      osc.frequency.exponentialRampToValueAtTime(110, now + tOff + 0.045);
+      gain.gain.setValueAtTime(idx === hits.length - 1 ? 0.11 : 0.055, now + tOff);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + tOff + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + tOff);
+      osc.stop(now + tOff + 0.055);
+    });
+  } catch (e) {}
+}
+
 window.rollMainMove = function() {
-  if (S.step !== 2) return;
+  if (S.step !== 2 || S.rolling) return;
   const t = S.teams[S.turn];
-  const pow = activePower(t);
   const r = Math.floor(Math.random() * 6) + 1;
+
+  S.rolling = true;
+  S.justLanded = false;
+  S.bannerHtml = `🎲 <strong>${t.name} (${getRacer(t.racer).name})</strong> is rolling the die...`;
+  S.bannerPlain = `${t.name} is rolling the die!`;
+  playDiceRollSound();
+  renderStadium();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      S.rollSpinCount = (S.rollSpinCount || 0) + 1;
+      S.dieVal = r;
+      const cube = document.querySelector("#turnCommandTray .die-cube");
+      if (cube) {
+        cube.style.transform = getDieTransform(r, S.rollSpinCount);
+      }
+    });
+  });
+
+  setTimeout(() => {
+    S.rolling = false;
+    S.justLanded = true;
+    resolveRolledMove(t, r);
+  }, 690);
+};
+
+function resolveRolledMove(t, r) {
+  const pow = activePower(t);
   S.dieVal = r;
 
   const trickster = S.teams.find(o => o !== t && !o.eliminated && o.place === 0 && !o.tricksterUsed && activePower(o) === "trickster");
@@ -2342,7 +2570,7 @@ function renderStadium() {
         <div class="p-step">③ Say "My Turn Is Over!"</div>
       </div>
       <div class="infield-center">
-        <div class="die-box">🎲</div>
+        ${buildDieCubeHtml("🎲", 0, false, false)}
         <div class="infield-speech">Authentic <strong>30-Step CMYK Track</strong> ready! Toggle <strong>Board Side</strong> above to inspect <em>Mild Mile</em> vs <em>Wild Wilds</em>, or click <strong>🚀 Start Game</strong>!</div>
       </div>
       <div class="infield-actions">
@@ -2356,7 +2584,9 @@ function renderStadium() {
   const pow = cur && cur.racer ? activePower(cur) : null;
   let actBtns = "";
 
-  if (S.step === 2 && cur && cur.human) {
+  if (S.rolling) {
+    actBtns += `<button class="btn btn-green" disabled style="opacity:0.65; cursor:wait;">🎲 Rolling...</button>`;
+  } else if (S.step === 2 && cur && cur.human) {
     actBtns += `<button class="btn btn-green" onclick="rollMainMove()">🎲 ${cur.badge}: Roll Die (Main Move)</button>`;
     if (pow === "legs") actBtns += `<button class="btn btn-blue" onclick="actLegs()">🦵 Skip Roll &amp; Move 5</button>`;
     if (pow === "flip-flop") actBtns += `<button class="btn btn-blue" onclick="actFlipFlop()">🩴 Skip Roll &amp; Swap</button>`;
@@ -2388,7 +2618,7 @@ function renderStadium() {
     </div>
 
     <div class="infield-center">
-      <div class="die-box">${S.dieVal}</div>
+      ${buildDieCubeHtml(S.dieVal, S.rollSpinCount || 0, !!S.rolling, !!S.justLanded)}
       <div class="infield-speech">${S.bannerHtml}</div>
       <button class="tts-btn" onclick="speakText(S.bannerPlain)">🔊</button>
     </div>
