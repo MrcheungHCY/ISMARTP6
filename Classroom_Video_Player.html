@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magical Athlete — 30-Minute Classroom Video Lesson</title>
+<style>
+  :root {
+    --bg: #FAF7ED;
+    --ink: #0F172A;
+    --card: #FFFFFF;
+    --yellow: #FFD829;
+    --blue: #29B6F6;
+    --pink: #FF3E9D;
+    --green: #43C653;
+    --coral: #FF5733;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(#D8D0BE 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+    color: var(--ink);
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--ink);
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 5px solid var(--yellow);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    letter-spacing: 0.4px;
+  }
+  .badge {
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+  }
+  .container {
+    max-width: 1440px;
+    margin: 22px auto;
+    padding: 0 24px 48px;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .container { grid-template-columns: 1fr; }
+  }
+  .player-card {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.16);
+    position: sticky;
+    top: 84px;
+  }
+  video {
+    width: 100%;
+    border-radius: 16px;
+    background: #000;
+    display: block;
+  }
+  .now-playing {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #1E293B;
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+  }
+  .now-playing span.ts {
+    background: var(--blue);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+  }
+  .directory {
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 10px 24px rgba(15,23,42,0.08);
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .controls input {
+    flex: 1 1 200px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 2.5px solid var(--ink);
+    border-radius: 12px;
+    font-weight: 700;
+  }
+  .filter-btn {
+    border: 2.5px solid var(--ink);
+    background: #F1F5F9;
+    color: var(--ink);
+    font-weight: 800;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+  .filter-btn.active {
+    background: var(--yellow);
+  }
+  .chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 72vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .item-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    width: 100%;
+    background: #FFF;
+    border: 2.5px solid #CBD5E1;
+    border-radius: 16px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s, background 0.12s;
+  }
+  .item-btn:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+    background: #FFFBEB;
+  }
+  .item-btn.current {
+    border-color: var(--pink);
+    background: #FDF2F8;
+    box-shadow: 0 0 0 2px var(--pink);
+  }
+  .item-btn img {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid var(--ink);
+    flex-shrink: 0;
+    background: var(--yellow);
+  }
+  .item-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 1.02rem;
+  }
+  .ts-pill {
+    background: var(--ink);
+    color: var(--yellow);
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    flex-shrink: 0;
+  }
+  .item-sub {
+    font-size: 0.86rem;
+    color: #334155;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>MAGICAL ATHLETE • 30-Minute Full-English Video Lesson</h1>
+  <div class="badge">Rules + Action Verbs + All 36 Athletes</div>
+</header>
+
+<main class="container">
+  <section class="player-card">
+    <video id="lessonVideo" controls preload="metadata">
+      <source src="https://github.com/MrcheungHCY/ISMARTP6/releases/download/v1.0/Magical_Athlete_30min_Lesson.mp4" type="video/mp4">
+      <source src="Magical_Athlete_30min_Lesson.mp4" type="video/mp4">
+    </video>
+    <div class="now-playing">
+      <div id="nowTitle">Part 1: Welcome to Magical Athlete!</div>
+      <span class="ts" id="nowTs">00:00</span>
+    </div>
+  </section>
+
+  <aside class="directory">
+    <div class="controls">
+      <input type="search" id="searchBox" placeholder="Search Athlete or verb (e.g. Alchemist, warp, trip)...">
+    </div>
+    <div class="controls" id="filterBar">
+      <button class="filter-btn active" data-filter="ALL">All (45)</button>
+      <button class="filter-btn" data-filter="RULES">Rules (9)</button>
+      <button class="filter-btn" data-filter="ATHLETES">36 Athletes</button>
+      <button class="filter-btn" data-filter="OPTIONAL">Optional ("can")</button>
+      <button class="filter-btn" data-filter="MANDATORY">Mandatory</button>
+    </div>
+    <div class="chapter-list" id="chapterList"></div>
+  </aside>
+</main>
+
+<script>
+const CHAPTERS = [{"kind": "rule", "index": 0, "time": 0.0, "ts": "00:00", "title": "Welcome to Magical Athlete!", "power": "PART 1 \u2022 GAME OVERVIEW", "ability": "30-Minute Classroom Masterclass \u2022 Rules, Verbs & All 36 Athletes", "optional": true, "verbs": ["RULES"], "card": "assets/slides/slide_01.png"}, {"kind": "rule", "index": 0, "time": 57.981, "ts": "00:57", "title": "Game Components & Point Chips", "power": "PART 1 \u2022 INSIDE THE BOX", "ability": "36 Wooden Racers \u2022 36 Cards \u2022 6 Dice \u2022 Double-Sided Track \u2022 Point Chips", "optional": true, "verbs": ["RULES"], "card": "assets/photos/real_components.jpg"}, {"kind": "rule", "index": 0, "time": 107.575, "ts": "01:47", "title": "Build Your Team: The Snake Draft", "power": "PART 2 \u2022 TEAM BUILDING & SETUP", "ability": "Recruit 4 Racers Per Player \u2022 Stack Biggest Trophies on the Bottom", "optional": true, "verbs": ["RULES"], "card": "assets/slides/slide_02.png"}, {"kind": "rule", "index": 0, "time": 169.323, "ts": "02:49", "title": "Mild Mile vs. Wild Wilds", "power": "PART 2 \u2022 DOUBLE-SIDED RACETRACK", "ability": "Race 1 & 3: Mild Mile  \u2022  Race 2 & 4: Wild Wilds Special Spaces", "optional": true, "verbs": ["RULES"], "card": "assets/slides/slide_03.png"}, {"kind": "rule", "index": 0, "time": 220.397, "ts": "03:40", "title": "Your Turn: Roll, Main Move, Resolve", "power": "PART 3 \u2022 TURN FLOW & TIMING", "ability": "Main Move vs. Move vs. Warp  \u2022  Simultaneous Trigger Order", "optional": true, "verbs": ["RULES"], "card": "assets/slides/slide_04.png"}, {"kind": "rule", "index": 0, "time": 281.03, "ts": "04:41", "title": "Five Exact Rulebook Definitions", "power": "PART 3 \u2022 ESSENTIAL RULES VOCABULARY", "ability": "Pass \u2022 Stop & Share \u2022 Alone \u2022 Trip \u2022 Recovery", "optional": true, "verbs": ["RULES"], "card": "assets/photos/real_race.jpg"}, {"kind": "rule", "index": 0, "time": 335.101, "ts": "05:35", "title": "How Wild Combos Happen!", "power": "PART 3 \u2022 CHAIN REACTIONS", "ability": "Official Rulebook Example: Romantic + Banana + Scoocher", "optional": true, "verbs": ["RULES"], "card": "assets/rulebook_pages/page_16.png"}, {"kind": "rule", "index": 0, "time": 395.41, "ts": "06:35", "title": "The Verbs That Make the Magic Happen", "power": "PART 3 \u2022 ENGLISH ACTION VERBS GUIDE", "ability": "Canva Classroom Framework: MOVEMENT \u2022 CHOICE \u2022 CONTROL \u2022 TIMING", "optional": true, "verbs": ["RULES"], "card": "assets/slides/slide_06.png"}, {"kind": "athlete", "index": 1, "time": 451.637, "ts": "07:31", "title": "Alchemist", "power": "Transmute 'N' Scoot", "ability": "When I roll a 1 or 2 for my main move, I can move 4 instead.", "optional": true, "verbs": ["CHOICE: can", "MOVEMENT: move 4", "TIMING: roll 1 or 2"], "card": "assets/cards/racer_01_alchemist.png"}, {"kind": "athlete", "index": 2, "time": 490.417, "ts": "08:10", "title": "Baba Yaga", "power": "Leg It", "ability": "Trip any racer that stops on my space, or when I stop on theirs.", "optional": false, "verbs": ["CONTROL: trip", "TIMING: stops on space", "MANDATORY"], "card": "assets/cards/racer_02_baba_yaga.png"}, {"kind": "athlete", "index": 3, "time": 529.246, "ts": "08:49", "title": "Banana", "power": "The Slip", "ability": "I trip any racer that passes me.", "optional": false, "verbs": ["CONTROL: trip", "MOVEMENT: passes me", "MANDATORY"], "card": "assets/cards/racer_03_banana.png"}, {"kind": "athlete", "index": 4, "time": 568.804, "ts": "09:28", "title": "Blimp", "power": "Blow It", "ability": "When I start my turn before the second corner of the track, I get +3 to my main move. On or after that corner, I get -1.", "optional": false, "verbs": ["MOVEMENT: +3 / -1", "TIMING: start of turn", "MANDATORY"], "card": "assets/cards/racer_04_blimp.png"}, {"kind": "athlete", "index": 5, "time": 605.245, "ts": "10:05", "title": "Centaur", "power": "Hoofwhack", "ability": "When I pass a racer, they move backwards 2.", "optional": false, "verbs": ["CONTROL: move backwards 2", "TIMING: when I pass", "MANDATORY"], "card": "assets/cards/racer_05_centaur.png"}, {"kind": "athlete", "index": 6, "time": 639.358, "ts": "10:39", "title": "Cheerleader", "power": "Rah Rah", "ability": "At the start of my turn, I can make the racers in last place move 2. If I do, I move 1.", "optional": true, "verbs": ["TIMING: start of turn", "CHOICE: can", "MOVEMENT: move 2 & 1"], "card": "assets/cards/racer_06_cheerleader.png"}, {"kind": "athlete", "index": 7, "time": 674.928, "ts": "11:14", "title": "Coach", "power": "Good Hustle", "ability": "Everyone on my space gets +1 to their main move, including me.", "optional": false, "verbs": ["MOVEMENT: +1 main move", "CONTROL: everyone on space", "MANDATORY"], "card": "assets/cards/racer_07_coach.png"}, {"kind": "athlete", "index": 8, "time": 710.899, "ts": "11:50", "title": "Copy Cat", "power": "Copy That", "ability": "I have the power of the racer currently in the lead. If there's a tie, I pick.", "optional": false, "verbs": ["CHOICE: copy / pick", "TIMING: currently in lead", "DYNAMIC"], "card": "assets/cards/racer_08_copycat.png"}, {"kind": "athlete", "index": 9, "time": 749.832, "ts": "12:29", "title": "Dicemonger", "power": "Dicey Deals", "ability": "Anyone can reroll their main move once per turn. When another racer does it, I move 1.", "optional": true, "verbs": ["CHOICE: can reroll", "MOVEMENT: I move 1", "TIMING: before they move"], "card": "assets/cards/racer_09_dicemonger.png"}, {"kind": "athlete", "index": 10, "time": 784.119, "ts": "13:04", "title": "Duelist", "power": "Duel!", "ability": "Whenever a racer shares my space, I can shout DUEL! We roll our dice and whoever rolls highest moves 2. I win ties.", "optional": true, "verbs": ["CHOICE: can shout DUEL!", "MOVEMENT: winner moves 2", "TIMING: shares space"], "card": "assets/cards/racer_10_duelist.png"}, {"kind": "athlete", "index": 11, "time": 817.802, "ts": "13:37", "title": "Egg", "power": "Scramble", "ability": "Before my race, draw 3 new racers from the deck and pick one. I have its powers.", "optional": false, "verbs": ["TIMING: before my race", "CHOICE: draw 3 & pick 1", "SURPRISE"], "card": "assets/cards/racer_11_egg.png"}, {"kind": "athlete", "index": 12, "time": 848.717, "ts": "14:08", "title": "Flip Flop", "power": "Flop Flip", "ability": "I can skip rolling for my main move and swap spaces with another racer instead.", "optional": true, "verbs": ["CHOICE: can skip rolling", "MOVEMENT: swap spaces (WARP)", "CONTROL"], "card": "assets/cards/racer_12_flip_flop.png"}, {"kind": "athlete", "index": 13, "time": 885.175, "ts": "14:45", "title": "Genius", "power": "Think Good", "ability": "I can predict what number I'll roll for my main move. If I'm right, I take an extra turn after this one.", "optional": true, "verbs": ["CHOICE: can predict", "TIMING: extra turn after", "COMBO"], "card": "assets/cards/racer_13_genius.png"}, {"kind": "athlete", "index": 14, "time": 923.48, "ts": "15:23", "title": "Gunk", "power": "Goop 'Em", "ability": "Other racers get -1 to their main move.", "optional": false, "verbs": ["CONTROL: other racers -1", "MOVEMENT: main move", "MANDATORY"], "card": "assets/cards/racer_14_gunk.png"}, {"kind": "athlete", "index": 15, "time": 959.77, "ts": "15:59", "title": "Hare", "power": "Hubris", "ability": "I get +2 to my main move. When I start my turn alone in the lead, I skip my main move.", "optional": false, "verbs": ["MOVEMENT: +2 main move", "CONTROL: skip main move", "TIMING: alone in lead"], "card": "assets/cards/racer_15_hare.png"}, {"kind": "athlete", "index": 16, "time": 996.751, "ts": "16:36", "title": "Heckler", "power": "Schadenfreude", "ability": "When a racer ends their turn within 1 space of where they started, I move 2.", "optional": false, "verbs": ["TIMING: ends turn within 1", "MOVEMENT: I move 2", "MANDATORY"], "card": "assets/cards/racer_16_heckler.png"}, {"kind": "athlete", "index": 17, "time": 1033.796, "ts": "17:13", "title": "Huge Baby", "power": "Really Huge", "ability": "No one can ever be on my space, besides the Start. Whenever that would happen, put the racer on the space behind me instead.", "optional": false, "verbs": ["CONTROL: block space", "MOVEMENT: put behind me", "MANDATORY"], "card": "assets/cards/racer_17_huge_baby.png"}, {"kind": "athlete", "index": 18, "time": 1067.958, "ts": "17:47", "title": "Hypnotist", "power": "Hssssst", "ability": "At the start of my turn, I can warp a racer to my space.", "optional": true, "verbs": ["TIMING: start of turn", "CHOICE: can", "CONTROL: warp to my space"], "card": "assets/cards/racer_18_hypnotist.png"}, {"kind": "athlete", "index": 19, "time": 1103.54, "ts": "18:23", "title": "Inchworm", "power": "Wriggle", "ability": "When another racer rolls a 1 for their main move, they skip that move and I move 1.", "optional": false, "verbs": ["TIMING: another rolls 1", "CONTROL: skip move", "MOVEMENT: I move 1"], "card": "assets/cards/racer_19_inchworm.png"}, {"kind": "athlete", "index": 20, "time": 1135.633, "ts": "18:55", "title": "Lackey", "power": "Very Good Sire", "ability": "When another racer rolls a 6 for their main move, I move 2.", "optional": false, "verbs": ["TIMING: another rolls 6", "MOVEMENT: I move 2 (first!)", "MANDATORY"], "card": "assets/cards/racer_20_lackey.png"}, {"kind": "athlete", "index": 21, "time": 1169.885, "ts": "19:29", "title": "Leaptoad", "power": "Jumpfrog", "ability": "While moving, I skip spaces with other racers on them.", "optional": false, "verbs": ["TIMING: while moving", "MOVEMENT: skip occupied spaces", "MANDATORY"], "card": "assets/cards/racer_21_leaptoad.png"}, {"kind": "athlete", "index": 22, "time": 1206.053, "ts": "20:06", "title": "Legs", "power": "Jog", "ability": "I can skip rolling for my main move and move 5 instead.", "optional": true, "verbs": ["CHOICE: can skip rolling", "MOVEMENT: move 5 (main move)", "CONSISTENT"], "card": "assets/cards/racer_22_legs.png"}, {"kind": "athlete", "index": 23, "time": 1241.285, "ts": "20:41", "title": "Lovable Loser", "power": "D'Aww", "ability": "At the start of my turn, I get 1 point chip if I'm alone in last place.", "optional": false, "verbs": ["TIMING: start of turn", "CONTROL: alone in last", "REWARD: +1 chip"], "card": "assets/cards/racer_23_lovable_loser.png"}, {"kind": "athlete", "index": 24, "time": 1277.75, "ts": "21:17", "title": "Magician", "power": "Poof", "ability": "I can reroll my main move up to two times.", "optional": true, "verbs": ["CHOICE: can reroll 2x", "MOVEMENT: main move", "PRECISION"], "card": "assets/cards/racer_24_magician.png"}, {"kind": "athlete", "index": 25, "time": 1308.879, "ts": "21:48", "title": "Mastermind", "power": "Know-It-All", "ability": "At the start of my first turn, I predict which racer will win. If I'm right, the race ends immediately and I finish 2nd.", "optional": false, "verbs": ["TIMING: start of 1st turn", "CHOICE: predict winner", "RACE END: 2nd!"], "card": "assets/cards/racer_25_mastermind.png"}, {"kind": "athlete", "index": 26, "time": 1345.34, "ts": "22:25", "title": "M.O.U.T.H.", "power": "Chomp", "ability": "When I stop on a space with exactly one other racer, they're eliminated from the race.", "optional": false, "verbs": ["TIMING: when I stop", "CONTROL: eliminated!", "COUNT: exactly one"], "card": "assets/cards/racer_26_m_o_u_t_h.png"}, {"kind": "athlete", "index": 27, "time": 1386.419, "ts": "23:06", "title": "Party Animal", "power": "Animal Magnetism", "ability": "At the start of my turn, all racers move 1 space towards me. Each other racer on my space gives me +1 to my main move.", "optional": false, "verbs": ["TIMING: start of turn", "CONTROL: pull 1 space", "MOVEMENT: +1 each"], "card": "assets/cards/racer_27_party_animal.png"}, {"kind": "athlete", "index": 28, "time": 1419.615, "ts": "23:39", "title": "Rocket Scientist", "power": "Kablooey", "ability": "When I roll for my main move, I can double my main move roll. When I do, I trip after moving.", "optional": true, "verbs": ["CHOICE: can double roll", "MOVEMENT: 2x roll", "CONTROL: trip after"], "card": "assets/cards/racer_28_rocket_scientist.png"}, {"kind": "athlete", "index": 29, "time": 1460.654, "ts": "24:20", "title": "Romantic", "power": "Ah, Love!", "ability": "When anyone stops on a space with exactly one other racer, I move 2.", "optional": false, "verbs": ["TIMING: anyone stops", "COUNT: pair of 2", "MOVEMENT: I move 2"], "card": "assets/cards/racer_29_romantic.png"}, {"kind": "athlete", "index": 30, "time": 1497.131, "ts": "24:57", "title": "Scoocher", "power": "Scooch Scooch", "ability": "When another racer's power happens, I move 1.", "optional": false, "verbs": ["TIMING: another power happens", "MOVEMENT: I move 1", "CHAIN KING"], "card": "assets/cards/racer_30_scoocher.png"}, {"kind": "athlete", "index": 31, "time": 1532.184, "ts": "25:32", "title": "Sisyphus", "power": "Keep Rollin'", "ability": "Before my race, I take 4 point chips. When I roll a 6 for my main move, instead of moving, I warp to the Start and lose 1 point chip.", "optional": false, "verbs": ["TIMING: before my race (+4 pts)", "CONTROL: roll 6 -> warp Start", "RISK"], "card": "assets/cards/racer_31_sisyphus.png"}, {"kind": "athlete", "index": 32, "time": 1573.136, "ts": "26:13", "title": "Skipper", "power": "Salty Dog", "ability": "When anyone rolls a 1 for their main move, I go next in turn order.", "optional": false, "verbs": ["TIMING: anyone rolls 1", "CONTROL: I go next!", "TURN STEAL"], "card": "assets/cards/racer_32_skipper.png"}, {"kind": "athlete", "index": 33, "time": 1607.701, "ts": "26:47", "title": "Stickler", "power": "Actually...", "ability": "Other racers can only cross the finish line by moving the exact amount they need. If they overshoot, they don't move.", "optional": false, "verbs": ["CONTROL: exact finish only", "TIMING: overshoot -> don't move", "MANDATORY"], "card": "assets/cards/racer_33_stickler.png"}, {"kind": "athlete", "index": 34, "time": 1644.467, "ts": "27:24", "title": "Suckerfish", "power": "Sucker!", "ability": "When a racer starts a move on my space, I can move with them.", "optional": true, "verbs": ["TIMING: starts move on space", "CHOICE: can", "MOVEMENT: hitchhike!"], "card": "assets/cards/racer_34_suckerfish.png"}, {"kind": "athlete", "index": 35, "time": 1679.931, "ts": "27:59", "title": "Third Wheel", "power": "Roll Through", "ability": "At the start of my turn, I can warp to any space with exactly 2 racers on it.", "optional": true, "verbs": ["TIMING: start of turn", "CHOICE: can warp", "COUNT: space with 2 racers"], "card": "assets/cards/racer_35_third_wheel.png"}, {"kind": "athlete", "index": 36, "time": 1711.295, "ts": "28:31", "title": "Twin", "power": "Double Dip", "ability": "Before my race, I can pick a racer who won a previous race and race with their powers.", "optional": true, "verbs": ["TIMING: before my race", "CHOICE: can pick past winner", "CHAMPION"], "card": "assets/cards/racer_36_twin.png"}, {"kind": "rule", "index": 0, "time": 1747.69, "ts": "29:07", "title": "Second Place Ends the Race \u2014 Crown Your Champion!", "power": "PART 5 \u2022 CHAMPIONSHIP SCORING & KICKOFF", "ability": "4 Races Total (Mild -> Wild -> Mild -> Wild) \u2022 Highest Total Points Wins!", "optional": true, "verbs": ["RULES"], "card": "assets/slides/slide_05.png"}];
+const video = document.getElementById('lessonVideo');
+const listEl = document.getElementById('chapterList');
+const searchBox = document.getElementById('searchBox');
+const nowTitle = document.getElementById('nowTitle');
+const nowTs = document.getElementById('nowTs');
+let activeFilter = 'ALL';
+
+function renderList() {
+  const q = searchBox.value.trim().toLowerCase();
+  listEl.innerHTML = '';
+  CHAPTERS.forEach((ch, idx) => {
+    if (activeFilter === 'RULES' && ch.kind !== 'rule') return;
+    if (activeFilter === 'ATHLETES' && ch.kind !== 'athlete') return;
+    if (activeFilter === 'OPTIONAL' && (ch.kind !== 'athlete' || !ch.optional)) return;
+    if (activeFilter === 'MANDATORY' && (ch.kind !== 'athlete' || ch.optional)) return;
+    const hay = (ch.title + ' ' + ch.power + ' ' + ch.ability + ' ' + ch.verbs.join(' ')).toLowerCase();
+    if (q && !hay.includes(q)) return;
+
+    const btn = document.createElement('button');
+    btn.className = 'item-btn';
+    btn.dataset.idx = idx;
+    const prefix = ch.kind === 'athlete' ? `#${String(ch.index).padStart(2,'0')} • ` : '';
+    btn.innerHTML = `
+      <img src="${ch.card}" alt="${ch.title}">
+      <div class="item-meta">
+        <div class="item-top">
+          <span>${prefix}${ch.title}</span>
+          <span class="ts-pill">${ch.ts}</span>
+        </div>
+        <div class="item-sub">${ch.ability}</div>
+      </div>
+    `;
+    btn.addEventListener('click', () => {
+      const target = ch.time + 0.05;
+      const jump = () => {
+        video.currentTime = target;
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      if (video.readyState >= 1) {
+        jump();
+      } else {
+        video.addEventListener('loadedmetadata', jump, { once: true });
+        video.load();
+      }
+    });
+    listEl.appendChild(btn);
+  });
+}
+
+document.getElementById('filterBar').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  activeFilter = btn.dataset.filter;
+  renderList();
+});
+
+searchBox.addEventListener('input', renderList);
+
+video.addEventListener('timeupdate', () => {
+  const t = video.currentTime;
+  let activeIdx = 0;
+  for (let i = 0; i < CHAPTERS.length; i++) {
+    if (t >= CHAPTERS[i].time) activeIdx = i;
+  }
+  const cur = CHAPTERS[activeIdx];
+  const prefix = cur.kind === 'athlete' ? `Athlete #${String(cur.index).padStart(2,'0')}: ` : '';
+  nowTitle.textContent = prefix + cur.title + ' — ' + cur.power;
+  const s = Math.floor(t);
+  nowTs.textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+  document.querySelectorAll('.item-btn').forEach(b => {
+    b.classList.toggle('current', Number(b.dataset.idx) === activeIdx);
+  });
+});
+
+renderList();
+</script>
+</body>
+</html>
